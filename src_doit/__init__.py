@@ -4,8 +4,7 @@ import subprocess
 from hat.doit import common
 from hat.doit.docs import (build_sphinx,
                            build_pdoc)
-from hat.doit.js import (ESLintConf,
-                         run_eslint)
+from hat.doit.js import run_eslint
 from hat.doit.py import (get_task_build_wheel,
                          get_task_run_pytest,
                          run_flake8)
@@ -69,7 +68,7 @@ def task_check():
     """Check"""
     return {'actions': [(run_flake8, [src_py_dir]),
                         (run_flake8, [pytest_dir]),
-                        (run_eslint, [src_js_dir, ESLintConf.TS])],
+                        (run_eslint, [src_js_dir])],
             'task_dep': ['node_modules']}
 
 
