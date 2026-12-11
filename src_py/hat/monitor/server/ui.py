@@ -8,7 +8,8 @@ import typing
 
 from hat import aio
 from hat import json
-from hat import juggler
+from hat.drivers import juggler
+from hat.drivers import net
 
 import hat.monitor.observer.server
 
@@ -32,7 +33,7 @@ async def create(host: str,
     """Create UI server
 
     `autoflush_delay` and `shutdown_timeout` are passed directy to
-    `hat.juggler.listen`.
+    `hat.drivers.juggler.listen`.
 
     """
     server = UiServer()
@@ -45,7 +46,7 @@ async def create(host: str,
             importlib.resources.as_file(
                 importlib.resources.files(__package__) / 'ui'))
 
-        server._srv = await juggler.listen(host, port,
+        server._srv = await juggler.listen(net.TcpAddress(host, port),
                                            request_cb=server._on_request,
                                            static_dir=ui_path,
                                            htpasswd_file=htpasswd,

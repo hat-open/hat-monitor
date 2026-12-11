@@ -1,8 +1,9 @@
 import pytest
 
 from hat import aio
-from hat import juggler
 from hat import util
+from hat.drivers import juggler
+from hat.drivers import net
 
 from hat.monitor import common
 from hat.monitor.observer import server
@@ -33,7 +34,7 @@ def port():
 
 @pytest.fixture
 def addr(port):
-    return f'http://{host}:{port}/ws'
+    return net.TcpAddress(host, port)
 
 
 def assert_state(conn_state, srv_state):
